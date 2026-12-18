@@ -1,0 +1,163 @@
+Program for Binary Search Tree (BST) Operations
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *left, *right;
+};
+
+// Create a new node
+struct node* createNode(int value)
+{
+    struct node *newNode;
+    newNode = (struct node*)malloc(sizeof(struct node));
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Insert a node
+struct node* insert(struct node *root, int value)
+{
+    if (root == NULL)
+        return createNode(value);
+
+    if (value < root->data)
+        root->left = insert(root->left, value);
+    else if (value > root->data)
+        root->right = insert(root->right, value);
+
+    return root;
+}
+
+// Inorder Traversal
+void inorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        inorder(root->left);
+        printf("%d ", root->data);
+        inorder(root->right);
+    }
+}
+
+// Preorder Traversal
+void preorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+// Postorder Traversal
+void postorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
+int main()
+{
+    struct node *root = NULL;
+    int choice, value;
+
+    while (1)
+    {
+        printf("\n\n--- Binary Search Tree ---\n");
+        printf("1. Insert\n");
+        printf("2. Inorder Traversal\n");
+        printf("3. Preorder Traversal\n");
+        printf("4. Postorder Traversal\n");
+        printf("5. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice)
+        {
+            case 1:
+                printf("Enter value: ");
+                scanf("%d", &value);
+                root = insert(root, value);
+                printf("Node inserted successfully\n");
+                break;
+
+            case 2:
+                printf("Inorder: ");
+                inorder(root);
+                break;
+
+            case 3:
+                printf("Preorder: ");
+                preorder(root);
+                break;
+
+            case 4:
+                printf("Postorder: ");
+                postorder(root);
+                break;
+
+            case 5:
+                printf("Exiting program...\n");
+                return 0;
+
+            default:
+                printf("Invalid choice\n");
+        }
+    }
+
+    return 0;
+}
+
+OUTPUT:
+--- Binary Search Tree ---
+1. Insert
+2. Inorder Traversal
+3. Preorder Traversal
+4. Postorder Traversal
+5. Exit
+
+Enter your choice: 1
+Enter value: 50
+Node inserted successfully
+
+Enter your choice: 1
+Enter value: 30
+Node inserted successfully
+
+Enter your choice: 1
+Enter value: 70
+Node inserted successfully
+
+Enter your choice: 1
+Enter value: 20
+Node inserted successfully
+
+Enter your choice: 1
+Enter value: 40
+Node inserted successfully
+
+Enter your choice: 2
+Inorder: 20 30 40 50 70
+
+Enter your choice: 3
+Preorder: 50 30 20 40 70
+
+Enter your choice: 4
+Postorder: 20 40 30 70 50
+
+Enter your choice: 5
+Exiting program...
